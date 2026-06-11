@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { CheckboxGroupBlock } from "./CheckboxGroupBlock";
 import { FieldBlockFormProvider } from "../FieldBlockFormProvider";
-import { FieldDefinition } from "../../types";
+import { FieldDefinition } from "@repo/schemas-types";
 
 describe("CheckboxGroupBlock", () => {
   it("should render properly", () => {
@@ -45,7 +45,7 @@ describe("CheckboxGroupBlock", () => {
     render(
       <FieldBlockFormProvider>
         <CheckboxGroupBlock definition={definition} options={options} />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
 });

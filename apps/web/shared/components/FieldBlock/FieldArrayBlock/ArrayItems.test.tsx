@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { ArrayItems } from "./ArrayItems";
-import { FieldDefinitions } from "../../../types";
 import { FieldBlockFormProvider } from "../../FieldBlockFormProvider";
+import { FieldDefinitions } from "@repo/schemas-types";
 
 describe("ArrayItems", () => {
   it("should render properly", () => {
@@ -36,7 +36,7 @@ describe("ArrayItems", () => {
           handleItemRemove={() => {}}
           itemFormDefinition={itemFormDefinition}
         />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
 });

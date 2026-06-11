@@ -1,9 +1,10 @@
+import { FormValueCondition } from "@repo/schemas-types";
 import { evaluateConditions } from "./helpers";
-import { FormValueCondition } from "../../types";
+
 import { FieldValues, UseFormWatch } from "react-hook-form";
 
 function createMockWatch(
-  values: Record<string, any>
+  values: Record<string, any>,
 ): UseFormWatch<FieldValues> {
   return ((field: string) => values[field]) as UseFormWatch<FieldValues>;
 }

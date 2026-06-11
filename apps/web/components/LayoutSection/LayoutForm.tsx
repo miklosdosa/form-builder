@@ -7,24 +7,12 @@ import {
   OrderableGridRenderer,
 } from "../../shared/components/GridRenderer";
 import { useBoundStore } from "../../store/formEditorStore";
-import {
-  FieldDefinitions,
-  FormDisplayRules,
-  GridLayout,
-} from "@repo/schemas-types";
+import { useStoreFields } from "../../shared/hooks";
 
-type LayoutFormProps = {
-  fields: FieldDefinitions;
-  layoutDefinition?: GridLayout;
-  displayRules?: FormDisplayRules;
-};
-
-const LayoutForm = ({
-  fields = [],
-  displayRules,
-  layoutDefinition,
-}: LayoutFormProps) => {
+const LayoutForm = () => {
   const updateLayout = useBoundStore((state) => state.updateLayout);
+  const { fields, displayRules, layoutDefinition } = useStoreFields();
+
   return (
     <Stack direction="column" spacing={2}>
       {layoutDefinition !== undefined ? (
