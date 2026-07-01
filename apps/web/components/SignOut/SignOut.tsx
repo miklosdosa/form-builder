@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import { ComponentType, PropsWithChildren, MouseEvent } from "react";
-import keycloak from "../../lib/keycloak";
+import { useLogout } from "../../shared/hooks";
 
 interface SignOutProps {
   Component?: ComponentType<any>;
@@ -12,13 +12,13 @@ const SignOut = ({
   onClick,
   children,
 }: PropsWithChildren<SignOutProps>) => {
+  const logout = useLogout();
+
   const handleClick = (e: MouseEvent<HTMLElement, globalThis.MouseEvent>) => {
     onClick?.(e);
     logout();
   };
-  const logout = () => {
-    keycloak.logout();
-  };
+
   return <Component onClick={handleClick}>{children}</Component>;
 };
 

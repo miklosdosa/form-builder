@@ -1,6 +1,6 @@
 import { AppBar, Box, Toolbar } from "@mui/material";
-import { AccountMenu } from "./AccountMenu";
 import { Preview } from "./Preview";
+import { AccountMenu } from "../AccountMenu";
 
 const MainAppBar = () => {
   return (
