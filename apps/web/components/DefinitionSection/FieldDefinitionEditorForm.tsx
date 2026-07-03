@@ -1,5 +1,4 @@
 import { FieldValues, useFormContext } from "react-hook-form";
-import { FieldBlock } from "../../shared/components/FieldBlock";
 import { Button, useDialog } from "@repo/ui";
 import {
   /* updateSelectRenderOptions, */
@@ -10,14 +9,11 @@ import { useCallback } from "react";
 import { ConfirmEventDetail, useSubscribe } from "../../events";
 import { DefinitionError } from "../../store/formEditorStore.types";
 import {
-  FieldBlockItem,
-  GridRenderer,
-} from "../../shared/components/GridRenderer";
-import {
   FieldDefinitions,
   FormDisplayRules,
   GridLayout,
 } from "@repo/schemas-types";
+import { FieldBlocksRenderer } from "../../shared/components/FieldBlocksRenderer";
 
 type FieldDefinitionEditorFormProps<T> = {
   formDefinition: FieldDefinitions;
@@ -87,21 +83,11 @@ const FieldDefinitionEditorForm = <T extends FieldValues>({
   return (
     <form onSubmit={handleSubmit(handleValid)}>
       <Stack direction="column" spacing={2}>
-        {layoutDefinition && layoutDefinition.length > 0 ? (
-          <GridRenderer
-            layoutDefinition={layoutDefinition}
-            items={formDefinition}
-            ItemComponent={FieldBlockItem}
-          />
-        ) : (
-          formDefinition.map((definition) => (
-            <FieldBlock
-              key={definition.id}
-              definition={definition}
-              displayRules={displayRules?.[definition.name]}
-            />
-          ))
-        )}
+        <FieldBlocksRenderer
+          fields={formDefinition}
+          displayRules={displayRules}
+          layoutDefinition={layoutDefinition}
+        />
         <Stack alignItems="end">
           <Button
             disabled={!isDirty}

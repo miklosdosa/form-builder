@@ -6,8 +6,7 @@ import { PreviewFormSteps } from "./PreviewFormSteps";
 import { Stack } from "@mui/material";
 
 const Preview = () => {
-  const { defaultValues, fields, validationSchema, displayRules } =
-    useStoreFields();
+  const { defaultValues, validationSchema } = useStoreFields();
 
   return (
     <Stack spacing={4}>
@@ -16,7 +15,7 @@ const Preview = () => {
         defaultValues={defaultValues}
         validationSchema={validationSchema}
       >
-        <PreviewForm fields={fields} displayRules={displayRules} />
+        <PreviewForm />
       </FieldBlockFormProvider>
     </Stack>
   );

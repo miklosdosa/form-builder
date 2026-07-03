@@ -1,17 +1,12 @@
-import { enqueueSnackbar } from "notistack";
 import { useCallback } from "react";
-
 import { useBoundStore } from "../../../store/formEditorStore";
-import { FieldDefinitionEditorForm } from "../FieldDefinitionEditorForm";
-import { FieldBlockFormProvider } from "../../../shared/components";
-import { useFields } from "../../../shared/hooks";
+import { FieldConfigFormValues, FieldDefinition } from "@repo/schemas-types";
+import { EditFieldDefinitionData } from "./EditFieldDefinitionData";
 import {
-  formDefinitionDisplayRules,
-  formDefinitionLayout,
   fieldEditorFormsByKind,
+  formDefinitionLayout,
   formDefinitionValidationRules,
 } from "../FieldDefinitionEditorForm.config";
-import { FieldConfigFormValues, FieldDefinition } from "@repo/schemas-types";
 
 type EditBasicDataProps = {
   definition: FieldDefinition;
@@ -20,40 +15,24 @@ type EditBasicDataProps = {
 const EditBasicData = ({ definition }: EditBasicDataProps) => {
   const { id: definitionId, definitionType } = definition;
   const updateField = useBoundStore((state) => state.updateField);
-  const { formDefinition, defaultValues, validationSchema, displayRules } =
-    useFields({
-      definition: fieldEditorFormsByKind[definitionType],
-      initialValues: definition,
-      rules: formDefinitionValidationRules[definitionType],
-      displayRules: formDefinitionDisplayRules[definitionType],
-    });
-
-  const layoutDefinition = formDefinitionLayout[definitionType];
 
   const handleSaveData = useCallback(
     (data: FieldConfigFormValues) => {
       console.log(data);
       const result = updateField({ ...data, currentId: definitionId });
-      if (result.errors.length === 0) {
-        enqueueSnackbar("Saved", { variant: "success" });
-      }
       return { errors: result.errors };
     },
-    [definitionId, updateField]
+    [definitionId, updateField],
   );
 
   return (
-    <FieldBlockFormProvider
-      defaultValues={defaultValues}
-      validationSchema={validationSchema}
-    >
-      <FieldDefinitionEditorForm
-        formDefinition={formDefinition}
-        displayRules={displayRules}
-        layoutDefinition={layoutDefinition}
-        onSaveData={handleSaveData}
-      />
-    </FieldBlockFormProvider>
+    <EditFieldDefinitionData
+      definitions={fieldEditorFormsByKind[definitionType]}
+      initialValues={definition}
+      onSaveData={handleSaveData}
+      rules={formDefinitionValidationRules[definitionType]}
+      layoutDefinition={formDefinitionLayout[definitionType]}
+    />
   );
 };
 

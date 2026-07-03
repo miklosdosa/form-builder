@@ -1,17 +1,11 @@
-import { FieldBlock } from "../../shared/components/FieldBlock";
 import { Stack } from "@mui/material";
-// import hash from "object-hash";
-
-import {
-  FieldBlockItem,
-  OrderableGridRenderer,
-} from "../../shared/components/GridRenderer";
 import { useBoundStore } from "../../store/formEditorStore";
 import {
   FieldDefinitions,
   FormDisplayRules,
   GridLayout,
 } from "@repo/schemas-types";
+import { FieldBlocksRenderer } from "../../shared/components/FieldBlocksRenderer";
 
 type LayoutFormProps = {
   fields: FieldDefinitions;
@@ -27,22 +21,13 @@ const LayoutForm = ({
   const updateLayout = useBoundStore((state) => state.updateLayout);
   return (
     <Stack direction="column" spacing={2}>
-      {layoutDefinition !== undefined ? (
-        <OrderableGridRenderer
-          layoutDefinition={layoutDefinition}
-          items={fields}
-          ItemComponent={FieldBlockItem}
-          onLayoutUpdate={(layout) => updateLayout(layout)}
-        />
-      ) : (
-        fields.map((definition) => (
-          <FieldBlock
-            key={definition.id}
-            definition={definition}
-            displayRules={displayRules?.[definition.name]}
-          />
-        ))
-      )}
+      <FieldBlocksRenderer
+        fields={fields}
+        displayRules={displayRules}
+        layoutDefinition={layoutDefinition}
+        onLayoutUpdate={updateLayout}
+        orderable
+      />
     </Stack>
   );
 };
