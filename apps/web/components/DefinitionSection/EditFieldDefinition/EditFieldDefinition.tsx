@@ -1,10 +1,9 @@
-
 import { EditBasicData } from "./EditBasicData";
-import { EditValidationDataContainer } from "./EditValidationDataContainer";
 import { EditDisplayRulesData } from "./EditDisplayRulesData";
 import { publish } from "../../../events";
 import { TabDisplay } from "@repo/ui";
 import { FieldDefinition } from "@repo/schemas-types";
+import { EditValidationData } from "./EditValidationData";
 
 type EditFieldDefinitionProps = { definition: FieldDefinition };
 
@@ -27,7 +26,7 @@ const EditFieldDefinition = ({ definition }: EditFieldDefinitionProps) => {
         {
           id: "validation",
           label: "Validation rules",
-          panel: <EditValidationDataContainer definition={definition} />,
+          panel: <EditValidationData definition={definition} />,
         },
         {
           id: "display",

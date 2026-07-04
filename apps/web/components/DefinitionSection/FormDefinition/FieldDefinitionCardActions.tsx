@@ -26,7 +26,6 @@ const FieldDefinitionCardActions = ({
   };
 
   const handleRemove = useCallback(() => {
-    console.log(definitionId);
     deleteField({ id: definitionId });
   }, [definitionId, deleteField]);
 

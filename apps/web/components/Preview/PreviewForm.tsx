@@ -1,29 +1,11 @@
 import { FieldErrors, FieldValues, useFormContext } from "react-hook-form";
-import { FieldBlock } from "../../shared/components/FieldBlock";
-
 import { Stack } from "@mui/material";
-
-import {
-  FieldBlockItem,
-  GridRenderer,
-} from "../../shared/components/GridRenderer";
-import { useBoundStore } from "../../store/formEditorStore";
 import { publish } from "../../events";
 import { Button } from "@repo/ui";
-import { FieldDefinitions, FormDisplayRules } from "@repo/schemas-types";
+import { PreviewFormContent } from "./PreviewFormContent";
 
-type PreviewFormProps = {
-  fields: FieldDefinitions;
-  displayRules?: FormDisplayRules;
-};
-
-const PreviewForm = ({ fields, displayRules }: PreviewFormProps) => {
-  // const formKey = hash(fields);
+const PreviewForm = () => {
   const methods = useFormContext();
-  const layoutDefinition = useBoundStore(
-    (state) => state.layouts[state.selectedStep],
-  );
-  const updateLayout = useBoundStore((state) => state.updateLayout);
   const { handleSubmit } = methods;
 
   const handleValid = (data: unknown) => {
@@ -41,22 +23,7 @@ const PreviewForm = ({ fields, displayRules }: PreviewFormProps) => {
   return (
     <form onSubmit={handleSubmit(handleValid, handleInvalid)}>
       <Stack direction="column" spacing={2}>
-        {layoutDefinition !== undefined ? (
-          <GridRenderer
-            layoutDefinition={layoutDefinition}
-            items={fields}
-            ItemComponent={FieldBlockItem}
-            onLayoutUpdate={(layout) => updateLayout(layout)}
-          />
-        ) : (
-          fields.map((definition) => (
-            <FieldBlock
-              key={definition.id}
-              definition={definition}
-              displayRules={displayRules?.[definition.name]}
-            />
-          ))
-        )}
+        <PreviewFormContent />
         <div>
           <Button label="Submit" type="submit" />
         </div>

@@ -8,17 +8,15 @@ type OrderableGridItemProps<T extends { id: string }, P> = Pick<
   "ItemComponent" | "itemComponentProps"
 > & {
   item: T;
-  dataGrid: LayoutItem;
 };
 
 const OrderableGridItem = <T extends { id: string }, P = object>({
   ItemComponent,
   item,
   itemComponentProps,
-  dataGrid,
 }: OrderableGridItemProps<T, P>) => {
   return (
-    <Box data-grid={dataGrid} sx={{ "&:hover .drag-handle": { opacity: 1 } }}>
+    <>
       <IconButton
         className="drag-handle"
         size="small"
@@ -34,7 +32,7 @@ const OrderableGridItem = <T extends { id: string }, P = object>({
         }}
       />
       <ItemComponent item={item} {...(itemComponentProps as P)} />
-    </Box>
+    </>
   );
 };
 

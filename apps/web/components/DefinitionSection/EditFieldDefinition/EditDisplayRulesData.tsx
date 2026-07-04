@@ -1,16 +1,12 @@
-import { enqueueSnackbar } from "notistack";
 import { useCallback, useMemo } from "react";
-
-import { FieldDefinitionEditorForm } from "../FieldDefinitionEditorForm";
-import { FieldBlockFormProvider } from "../../../shared/components";
-import { useFields } from "../../../shared/hooks";
-import {
-  formDisplayRulesFormDefinitions,
-  /* formDefinitionDisplayRules,
-  formDefinitionValidationRules, */
-} from "../FieldDefinitionEditorForm.config";
 import { useBoundStore } from "../../../store/formEditorStore";
-import { DisplayConfigFormValues, FieldDefinition, FormDisplayRules } from "@repo/schemas-types";
+import {
+  DisplayConfigFormValues,
+  FieldDefinition,
+  FormDisplayRules,
+} from "@repo/schemas-types";
+import { EditFieldDefinitionData } from "./EditFieldDefinitionData";
+import { formDisplayRulesFormDefinitions } from "../FieldDefinitionEditorForm.config";
 
 type EditDisplayRulesDataProps = {
   definition: FieldDefinition;
@@ -40,14 +36,6 @@ const EditDisplayRulesData = ({ definition }: EditDisplayRulesDataProps) => {
     });
     return values;
   }, [name, display]);
-
-  const { formDefinition, defaultValues, validationSchema, displayRules } =
-    useFields({
-      definition: formDisplayRulesFormDefinitions[definitionType],
-      initialValues,
-      /* rules: formDefinitionValidationRules[definitionType],
-    displayRules: formDefinitionDisplayRules[definitionType], */
-    });
 
   const handleSaveData = useCallback(
     (data: DisplayConfigFormValues) => {
@@ -79,26 +67,20 @@ const EditDisplayRulesData = ({ definition }: EditDisplayRulesDataProps) => {
         };
       }
       updateDisplay(rule);
-      enqueueSnackbar("Saved", { variant: "success" });
 
       return {
         errors: [],
       };
     },
-    [definition.name, updateDisplay]
+    [definition.name, updateDisplay],
   );
 
   return (
-    <FieldBlockFormProvider
-      defaultValues={defaultValues}
-      validationSchema={validationSchema}
-    >
-      <FieldDefinitionEditorForm
-        formDefinition={formDefinition}
-        displayRules={displayRules}
-        onSaveData={handleSaveData}
-      />
-    </FieldBlockFormProvider>
+    <EditFieldDefinitionData
+      definitions={formDisplayRulesFormDefinitions[definitionType]}
+      initialValues={initialValues}
+      onSaveData={handleSaveData}
+    />
   );
 };
 

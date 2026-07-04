@@ -1,25 +1,24 @@
-import { enqueueSnackbar } from "notistack";
 import { useCallback, useMemo } from "react";
-
-import { FieldDefinitionEditorForm } from "../FieldDefinitionEditorForm";
-import { FieldBlockFormProvider } from "../../../shared/components";
-import { useFields } from "../../../shared/hooks";
-import { Validation } from "../../../store/formEditorStore.types";
-import { FieldDefinitions, ValidationConfigFormValues, ValidationRule } from "@repo/schemas-types";
+import {
+  FieldDefinition,
+  ValidationConfigFormValues,
+  ValidationRule,
+} from "@repo/schemas-types";
+import { EditFieldDefinitionData } from "./EditFieldDefinitionData";
+import { useBoundStore } from "../../../store/formEditorStore";
+import { formValidationFormDefinitions } from "../FieldDefinitionEditorForm.config";
 
 type EditValidationDataProps = {
-  initFormDefinition: FieldDefinitions;
-  fieldBlockName: string;
-  update: (payload: Validation) => void;
-  initialValues?: ValidationRule[];
+  definition: FieldDefinition;
 };
 
-const EditValidationData = ({
-  /* definition */ initFormDefinition,
-  initialValues,
-  fieldBlockName,
-  update,
-}: EditValidationDataProps) => {
+const EditValidationData = ({ definition }: EditValidationDataProps) => {
+  const { name, definitionType } = definition;
+  const validation = useBoundStore((state) => state.validation);
+  const updateValidation = useBoundStore((state) => state.updateValidation);
+
+  const initialValues = validation[name];
+
   const transformedInitialValues = useMemo(() => {
     const rules = initialValues;
     let values = {};
@@ -35,23 +34,15 @@ const EditValidationData = ({
     return values;
   }, [initialValues]);
 
-  const { formDefinition, defaultValues, validationSchema, displayRules } =
-    useFields({
-      definition: initFormDefinition,
-      initialValues: transformedInitialValues,
-      /* rules: formDefinitionValidationRules[definitionType],
-    displayRules: formDefinitionDisplayRules[definitionType], */
-    });
-
   const handleSaveData = useCallback(
     (data: ValidationConfigFormValues) => {
       let rule: { [x: string]: ValidationRule[] } = {
-        [fieldBlockName]: [],
+        [name]: [],
       };
       if (data.isRequired) {
         rule = {
-          [fieldBlockName]: [
-            ...rule[fieldBlockName],
+          [name]: [
+            ...rule[name],
             {
               type: "required",
               errorMessage: data.requiredErrorMessage,
@@ -60,27 +51,21 @@ const EditValidationData = ({
         };
       }
 
-      update(rule);
-      enqueueSnackbar("Saved", { variant: "success" });
+      updateValidation(rule);
 
       return {
         errors: [],
       };
     },
-    [fieldBlockName, update]
+    [name],
   );
 
   return (
-    <FieldBlockFormProvider
-      defaultValues={defaultValues}
-      validationSchema={validationSchema}
-    >
-      <FieldDefinitionEditorForm
-        formDefinition={formDefinition}
-        displayRules={displayRules}
-        onSaveData={handleSaveData}
-      />
-    </FieldBlockFormProvider>
+    <EditFieldDefinitionData
+      definitions={formValidationFormDefinitions[definitionType]}
+      initialValues={transformedInitialValues}
+      onSaveData={handleSaveData}
+    />
   );
 };
 
