@@ -2,6 +2,7 @@ import RGL, { WidthProvider } from "react-grid-layout";
 import { GridRendererProps } from "./GridRenderer.types";
 import "react-grid-layout/css/styles.css";
 import { OrderableGridItem } from "./OrderableGridItem";
+import { Box } from "@mui/material";
 
 const ReactGridLayout = WidthProvider(RGL);
 
@@ -26,13 +27,18 @@ const OrderableGridRenderer = <T extends { id: string }, P = object>({
       }}
     >
       {items.map((item, i) => (
-        <OrderableGridItem
+        <Box
           key={item.id}
-          ItemComponent={ItemComponent}
-          itemComponentProps={itemComponentProps}
-          item={item}
-          dataGrid={layoutDefinition[i]}
-        />
+          data-grid={layoutDefinition[i]}
+          sx={{ "&:hover .drag-handle": { opacity: 1 } }}
+        >
+          <OrderableGridItem
+            key={item.id}
+            ItemComponent={ItemComponent}
+            itemComponentProps={itemComponentProps}
+            item={item}
+          />
+        </Box>
       ))}
     </ReactGridLayout>
   );

@@ -18,7 +18,6 @@ const ArrayItems = ({
   arrayItemDirection,
   handleItemRemove,
 }: ArrayItemsProps) => {
-  console.log(fields);
   return (
     <>
       {fields.map((field, index) => (

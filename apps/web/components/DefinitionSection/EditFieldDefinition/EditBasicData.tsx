@@ -18,7 +18,6 @@ const EditBasicData = ({ definition }: EditBasicDataProps) => {
 
   const handleSaveData = useCallback(
     (data: FieldConfigFormValues) => {
-      console.log(data);
       const result = updateField({ ...data, currentId: definitionId });
       return { errors: result.errors };
     },
