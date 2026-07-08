@@ -20,7 +20,7 @@ const ActionDialogProvider = ({ children }: { children: React.ReactNode }) => {
     closeButton: "",
     actions: [],
   });
-  const fn = useRef<(cb?: () => void) => void>();
+  const fn = useRef<(cb?: () => void) => void>(null);
 
   const open = useCallback(
     (data: DialogData) => {
@@ -33,7 +33,7 @@ const ActionDialogProvider = ({ children }: { children: React.ReactNode }) => {
         };
       });
     },
-    [setState]
+    [setState],
   );
 
   const terminate = useCallback(() => {
@@ -48,7 +48,9 @@ const ActionDialogProvider = ({ children }: { children: React.ReactNode }) => {
         maxWidth="md"
         fullScreen={state.fullScreen}
         open={state.isOpen}
-        PaperProps={{ sx: { overflow: "visible" } }}
+        slotProps={{
+          paper: { sx: { overflow: "visible" } },
+        }}
       >
         {state.title && <DialogTitle>{state.title}</DialogTitle>}
         <DialogContent id="confirm-dialog-content" dividers>

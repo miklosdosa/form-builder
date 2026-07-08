@@ -7,7 +7,7 @@ import { LayoutSection } from "../components/LayoutSection";
 export default function App() {
   return (
     <Stack spacing={2}>
-      <Box pt={2}>
+      <Box sx={{ paddingTop: 2 }}>
         <FormStepsSection />
       </Box>
       <Divider />

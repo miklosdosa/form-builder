@@ -29,7 +29,7 @@ const FieldArrayBlock = ({
     (index: number) => {
       remove(index);
     },
-    [remove]
+    [remove],
   );
 
   const getArrayDirection = () => {
@@ -63,7 +63,7 @@ const FieldArrayBlock = ({
         ))} */}
         <div>
           <IconButton
-            iconName="AddCircleOutline"
+            iconName="AddCircleOutlined"
             tooltipTitle="Add option"
             onClick={handleAppend}
           />

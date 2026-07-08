@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { FieldBlock } from "./FieldBlock";
-import { FieldDefinition } from "../../types";
+import { FieldDefinition } from "@repo/schemas-types";
 import { FieldBlockFormProvider } from "../FieldBlockFormProvider";
 
 describe("FieldBlock", () => {
@@ -15,7 +15,7 @@ describe("FieldBlock", () => {
     render(
       <FieldBlockFormProvider>
         <FieldBlock definition={definition} />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
   it("should render Select block", () => {
@@ -36,7 +36,7 @@ describe("FieldBlock", () => {
     render(
       <FieldBlockFormProvider>
         <FieldBlock definition={definition} />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
   it("should render Boolean block", () => {
@@ -51,7 +51,7 @@ describe("FieldBlock", () => {
     render(
       <FieldBlockFormProvider>
         <FieldBlock definition={definition} />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
   it("should render FieldArray block", () => {
@@ -79,7 +79,7 @@ describe("FieldBlock", () => {
     render(
       <FieldBlockFormProvider>
         <FieldBlock definition={definition} />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
 });

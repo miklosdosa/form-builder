@@ -1,41 +1,41 @@
 import "@testing-library/jest-dom";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { vi } from "vitest";
+import { jest } from "@jest/globals";
 import { FieldDefinitionCardActions } from "./FieldDefinitionCardActions";
 import { useBoundStore } from "../../../store/formEditorStore";
 import { publish } from "../../../events";
 
 // Mock dependencies
-vi.mock("../../../store/formEditorStore", () => ({
-  useBoundStore: vi.fn(),
+jest.mock("../../../store/formEditorStore", () => ({
+  useBoundStore: jest.fn(),
 }));
 
-vi.mock("../../../events", () => ({
-  publish: vi.fn(),
+jest.mock("../../../events", () => ({
+  publish: jest.fn(),
 }));
 
 describe("FieldDefinitionCardActions", () => {
-  const mockSetFieldUnderEdit = vi.fn();
-  const mockDeleteField = vi.fn();
-  const mockPublish = publish as unknown as ReturnType<typeof vi.fn>;
+  const mockSetFieldUnderEdit = jest.fn();
+  const mockDeleteField = jest.fn();
+  const mockPublish = publish as unknown as ReturnType<typeof jest.fn>;
 
   const renderComponent = (
     fieldUnderEdit: string | null,
-    definitionId = "test-id"
+    definitionId = "test-id",
   ) => {
     (useBoundStore as any).mockImplementation((selector: any) =>
       selector({
         deleteField: mockDeleteField,
         setFieldUnderEdit: mockSetFieldUnderEdit,
         fieldUnderEdit,
-      })
+      }),
     );
 
     render(<FieldDefinitionCardActions definitionId={definitionId} />);
   };
 
   beforeEach(() => {
-    vi.clearAllMocks();
+    jest.clearAllMocks();
   });
 
   it("should show Edit and Delete buttons when not editing", () => {
@@ -44,7 +44,7 @@ describe("FieldDefinitionCardActions", () => {
     expect(screen.getByRole("button", { name: /edit/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /remove/i })).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /cancel/i })
+      screen.queryByRole("button", { name: /cancel/i }),
     ).not.toBeInTheDocument();
   });
 
@@ -52,10 +52,10 @@ describe("FieldDefinitionCardActions", () => {
     renderComponent("test-id");
 
     expect(
-      screen.queryByRole("button", { name: /edit/i })
+      screen.queryByRole("button", { name: /edit/i }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /remove/i })
+      screen.queryByRole("button", { name: /remove/i }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /cancel/i })).toBeInTheDocument();
   });

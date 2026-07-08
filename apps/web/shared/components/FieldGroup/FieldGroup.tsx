@@ -9,7 +9,7 @@ const FieldGroup = ({
   children,
 }: PropsWithChildren<FieldGroupProps>) => {
   return (
-    <Stack flexDirection="column">
+    <Stack sx={{ flexDirection: "column" }}>
       {label && <InputLabel label={label} />}
       <Stack direction="column">{children}</Stack>
     </Stack>

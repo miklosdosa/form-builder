@@ -20,7 +20,7 @@ describe("formDefinitionSlice", () => {
 
     const slice = formDefinitionSlice(mockSet, mockGet, mockStore);
 
-    expect(slice.fields).toStrictEqual([]);
+    expect(slice.definitions).toStrictEqual([]);
 
     slice.addField({
       definitionType: "TextField",
@@ -54,7 +54,7 @@ describe("formDefinitionSlice", () => {
 
     const slice = formDefinitionSlice(mockSet, mockGet, mockStore);
 
-    expect(slice.fields).toStrictEqual([]);
+    expect(slice.definitions).toStrictEqual([]);
 
     slice.deleteField({ id: "1" });
 
@@ -82,7 +82,7 @@ describe("formDefinitionSlice", () => {
 
     const slice = formDefinitionSlice(mockSet, mockGet, mockStore);
 
-    expect(slice.fields).toStrictEqual([]);
+    expect(slice.definitions).toStrictEqual([]);
 
     slice.updateField({ currentId: "1", name: "updatedName" });
 

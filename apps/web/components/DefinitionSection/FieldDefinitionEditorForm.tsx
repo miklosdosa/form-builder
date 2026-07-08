@@ -88,7 +88,7 @@ const FieldDefinitionEditorForm = <T extends FieldValues>({
           displayRules={displayRules}
           layoutDefinition={layoutDefinition}
         />
-        <Stack alignItems="end">
+        <Stack sx={{ alignItems: "end" }}>
           <Button
             disabled={!isDirty}
             variant="contained"

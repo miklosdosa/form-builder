@@ -25,7 +25,7 @@ const SingleDatePicker = ({
   filterDate,
 }: SimpleDateProps) => {
   const [selectedDate, setSelectedDate] = useState<Date | null | undefined>(
-    defaultValue
+    defaultValue,
   );
   const { label, error, helperText } = inputProps;
 
@@ -50,12 +50,14 @@ const SingleDatePicker = ({
             size="small"
             error={error}
             helperText={helperText}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Icon name="CalendarToday" />
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Icon name="CalendarToday" />
+                  </InputAdornment>
+                ),
+              },
             }}
           />
         }

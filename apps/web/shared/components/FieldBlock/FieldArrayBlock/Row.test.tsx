@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { Row } from "./Row";
-import { FieldDefinitions } from "../../../types";
+import { FieldDefinitions } from "@repo/schemas-types";
 import { FieldBlockFormProvider } from "../../FieldBlockFormProvider";
 
 describe("Row", () => {
@@ -32,7 +32,7 @@ describe("Row", () => {
           index={1}
           onRemove={mockOnRemove}
         />
-      </FieldBlockFormProvider>
+      </FieldBlockFormProvider>,
     );
   });
 });
