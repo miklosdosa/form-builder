@@ -10,7 +10,7 @@ export {
   DeleteForever,
   CheckCircle,
   NotInterested,
-  AddCircleOutline,
+  AddCircleOutlined,
   Star,
   LocalPolice,
   MoreTime,

@@ -17,7 +17,10 @@ const FieldDefinitionCardContent = ({
   const editing = fieldUnderEdit === id;
   return (
     <Stack spacing={2}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
+      <Stack
+        direction="row"
+        sx={{ alignItems: "center", justifyContent: "space-between" }}
+      >
         <Title
           main={definitionType}
           sub={type}

@@ -30,7 +30,7 @@ const DateRangePicker = ({
   inputProps = {},
 }: DateRangeProps) => {
   const [dateRange, setDateRange] = useState<(Date | null)[]>(
-    defaultValue || [null, null]
+    defaultValue || [null, null],
   );
   const [startDate, endDate] = dateRange;
   const { fromLabel, toLabel, error, fromError, toError, helperText } =
@@ -79,21 +79,23 @@ const DateRangePicker = ({
               fullWidth
               size="small"
               error={fromError}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    {(isClearable && startDate && (
-                      <IconButton
-                        aria-label="clear input"
-                        onClick={handleClickFromClear}
-                        onMouseDown={handleMouseDown}
-                        edge="end"
-                      >
-                        <Icon name="HighlightOff" />
-                      </IconButton>
-                    )) || <Icon name="DateRange" />}
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      {(isClearable && startDate && (
+                        <IconButton
+                          aria-label="clear input"
+                          onClick={handleClickFromClear}
+                          onMouseDown={handleMouseDown}
+                          edge="end"
+                        >
+                          <Icon name="HighlightOff" />
+                        </IconButton>
+                      )) || <Icon name="DateRange" />}
+                    </InputAdornment>
+                  ),
+                },
               }}
             />
           }
@@ -116,21 +118,23 @@ const DateRangePicker = ({
               fullWidth
               size="small"
               error={toError}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    {(isClearable && endDate && (
-                      <IconButton
-                        aria-label="clear input"
-                        onClick={handleClickToClear}
-                        onMouseDown={handleMouseDown}
-                        edge="end"
-                      >
-                        <Icon name="HighlightOff" />
-                      </IconButton>
-                    )) || <Icon name="DateRange" />}
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      {(isClearable && endDate && (
+                        <IconButton
+                          aria-label="clear input"
+                          onClick={handleClickToClear}
+                          onMouseDown={handleMouseDown}
+                          edge="end"
+                        >
+                          <Icon name="HighlightOff" />
+                        </IconButton>
+                      )) || <Icon name="DateRange" />}
+                    </InputAdornment>
+                  ),
+                },
               }}
             />
           }

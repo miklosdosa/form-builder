@@ -27,13 +27,12 @@ const TabPanel = memo(
       id={`tabpanel-${id || index}`}
       role="tabpanel"
       hidden={value !== index}
-      p={1}
-      sx={{ height: `calc(100% - ${tabsHeight}px)`, ...sx }}
+      sx={{ padding: 1, height: `calc(100% - ${tabsHeight}px)`, ...sx }}
       aria-labelledby={`tab-${id || index}`}
     >
       {value === index && children}
     </Box>
-  )
+  ),
 );
 
 TabPanel.displayName = "TabPanel";
@@ -52,7 +51,7 @@ interface TabDisplayProps {
     panelSx?: SxProps<Theme>;
     tabHeightOffset?: number;
   }[];
-  shouldTabChange?: () => Promise<boolean>
+  shouldTabChange?: () => Promise<boolean>;
 }
 
 const TabDisplay = memo(({ tabs, shouldTabChange }: TabDisplayProps) => {
@@ -70,17 +69,17 @@ const TabDisplay = memo(({ tabs, shouldTabChange }: TabDisplayProps) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (_: any, newValue: number) => {
       if (shouldTabChange) {
-        shouldTabChange().then(() => setValue(newValue))
+        shouldTabChange().then(() => setValue(newValue));
       } else {
         setValue(newValue);
       }
     },
-    [shouldTabChange]
+    [shouldTabChange],
   );
 
   const tabsToDisplay = useMemo(
     () => tabs.filter((tab) => tab.visible === undefined || tab.visible),
-    [tabs]
+    [tabs],
   );
 
   return (

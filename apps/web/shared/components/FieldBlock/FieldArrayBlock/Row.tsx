@@ -27,8 +27,12 @@ const Row = memo(
     }, [index, onRemove]);
 
     return (
-      <Stack direction="row" spacing={2} alignItems="flex-start">
-        <Stack flexGrow={1} spacing={2} direction={arrayDirection as any}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+        <Stack
+          spacing={2}
+          direction={arrayDirection as any}
+          sx={{ flexGrow: 1 }}
+        >
           {definition.map((definition) => (
             <FieldBlock
               key={definition.id}
@@ -44,7 +48,7 @@ const Row = memo(
         />
       </Stack>
     );
-  }
+  },
 );
 
 export { Row };

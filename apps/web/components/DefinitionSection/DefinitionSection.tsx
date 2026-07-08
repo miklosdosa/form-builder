@@ -5,7 +5,7 @@ import { Title } from "../../shared/components";
 import { FieldDefinitionsList } from "./FormDefinition";
 
 const DefinitionSection = () => (
-  <Stack component="section" flexDirection="column">
+  <Stack component="section" sx={{ flexDirection: "column" }}>
     <Title
       main="Edit definition"
       mainProps={{ variant: "h5", component: "h1" }}
