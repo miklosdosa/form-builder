@@ -13,11 +13,11 @@ type EditValidationDataProps = {
 };
 
 const EditValidationData = ({ definition }: EditValidationDataProps) => {
-  const { name, definitionType } = definition;
+  const { id, definitionType } = definition;
   const validation = useBoundStore((state) => state.validation);
   const updateValidation = useBoundStore((state) => state.updateValidation);
 
-  const initialValues = validation[name];
+  const initialValues = validation[id];
 
   const transformedInitialValues = useMemo(() => {
     const rules = initialValues;
@@ -37,12 +37,12 @@ const EditValidationData = ({ definition }: EditValidationDataProps) => {
   const handleSaveData = useCallback(
     (data: ValidationConfigFormValues) => {
       let rule: { [x: string]: ValidationRule[] } = {
-        [name]: [],
+        [id]: [],
       };
       if (data.isRequired) {
         rule = {
-          [name]: [
-            ...rule[name],
+          [id]: [
+            ...rule[id],
             {
               type: "required",
               errorMessage: data.requiredErrorMessage,
@@ -57,7 +57,7 @@ const EditValidationData = ({ definition }: EditValidationDataProps) => {
         errors: [],
       };
     },
-    [name],
+    [id, updateValidation],
   );
 
   return (

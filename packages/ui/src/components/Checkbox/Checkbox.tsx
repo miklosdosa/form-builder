@@ -12,6 +12,7 @@ const Checkbox = forwardRef<
       control={
         <MuiCheckbox
           checked={!!rest.checked}
+          disabled={rest.disabled}
           slotProps={{ input: { ...rest, ref } }}
         />
       }

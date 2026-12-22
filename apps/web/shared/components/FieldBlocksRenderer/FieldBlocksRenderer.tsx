@@ -32,6 +32,7 @@ const FieldBlocksRenderer = ({
           layoutDefinition={layoutDefinition}
           items={fields}
           ItemComponent={FieldBlockItem}
+          itemComponentProps={{ displayRules }}
           onLayoutUpdate={onLayoutUpdate}
         />
       );
@@ -41,6 +42,7 @@ const FieldBlocksRenderer = ({
         layoutDefinition={layoutDefinition}
         items={fields}
         ItemComponent={FieldBlockItem}
+        itemComponentProps={{ displayRules }}
         onLayoutUpdate={onLayoutUpdate}
       />
     );
@@ -52,7 +54,7 @@ const FieldBlocksRenderer = ({
         <FieldBlock
           key={definition.id}
           definition={definition}
-          displayRules={displayRules?.[definition.name]}
+          displayRules={displayRules?.[definition.id]}
         />
       ))}
     </>

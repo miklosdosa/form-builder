@@ -39,7 +39,7 @@ const formStepSlice: StateCreator<SliceIntersection, [], [], FormStepSlice> = (
         },
       };
     }),
-  setSelectedStep: (id) => set(() => ({ selectedStep: id })),
+  setSelectedStep: (id) => set(() => ({ selectedStep: id, fieldUnderEdit: null, errors: [] })),
 });
 
 export { formStepSlice };

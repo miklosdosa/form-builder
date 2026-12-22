@@ -9,10 +9,10 @@ type EditFieldDefinitionProps = { definition: FieldDefinition };
 
 const EditFieldDefinition = ({ definition }: EditFieldDefinitionProps) => {
   const shouldTabChange = (): Promise<boolean> =>
-    new Promise((resolve, reject) => {
+    new Promise((resolve) => {
       publish("onLeaveForm", {
         proceed: () => resolve(true),
-        cancel: () => reject(false),
+        cancel: () => resolve(false),
       });
     });
   return (

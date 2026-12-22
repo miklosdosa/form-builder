@@ -7,47 +7,71 @@ import {
   FieldDefinition,
   TextFieldDefinition,
   SelectFieldDefinition,
+  DateFieldDefinition,
+  FormDisplayRules,
 } from "@repo/schemas-types";
+import { booleanEvaluate } from "../../components/FieldBlock/helpers";
+import { getObjectValue } from "../../../utils";
 
+type SchemaRules = Record<
+  string,
+  {
+    type: string;
+    errorMessage?: string;
+    value?: any;
+  }[]
+>;
+
+const isEmptyValue = (value: unknown) =>
+  value === undefined ||
+  value === null ||
+  value === "" ||
+  value === false ||
+  (Array.isArray(value) && value.length === 0);
+
+/**
+ * Builds the schema from the given fields only, so rules of other steps or
+ * deleted fields never block the submit. Rules are keyed by field id. Unknown
+ * keys are kept, otherwise values of fields without rules would be dropped.
+ */
 const getSchema = (
-  rules?: Record<
-    string,
-    {
-      type: string;
-      errorMessage?: string;
-      value?: any;
-    }[]
-  >,
-) => {
-  if (!rules) {
-    return;
-  }
-  let validator: z.ZodString = z.string();
-  const shape: Record<string, z.ZodTypeAny> = {};
-  Object.entries(rules).forEach(([key, rule]) => {
-    rule.forEach((r) => {
-      switch (r.type) {
-        case "string": {
-          validator = z.string();
-          break;
+  fields: FieldDefinitions,
+  rules?: SchemaRules,
+  displayRules?: FormDisplayRules,
+) =>
+  z.looseObject({}).superRefine((data, ctx) => {
+    const getValue = (fieldName: string) => getObjectValue(data, fieldName);
+
+    fields.forEach((field) => {
+      // Disabled fields can't be filled in and have no submitted value
+      if (booleanEvaluate("disabled", getValue, displayRules?.[field.id])) {
+        return;
+      }
+
+      const value: unknown = getValue(field.name);
+      const addIssue = (message: string) =>
+        ctx.addIssue({
+          code: "custom",
+          path: field.name.split("."),
+          message,
+        });
+
+      for (const rule of rules?.[field.id] ?? []) {
+        if (rule.type === "required" && isEmptyValue(value)) {
+          addIssue(rule.errorMessage || "This field is required");
+          return;
         }
-        case "required":
-          validator = validator.min(
-            1,
-            r.errorMessage || "This field is required",
-          );
-          break;
-        case "max":
-          validator = validator.max(r.value, r.errorMessage);
-          break;
+        if (
+          rule.type === "max" &&
+          typeof value === "string" &&
+          value.length > rule.value
+        ) {
+          addIssue(rule.errorMessage || `Maximum length is ${rule.value}`);
+          return;
+        }
       }
     });
-
-    shape[key] = validator;
   });
-
-  return z.object(shape);
-};
 
 const getSelectDefaultValue = (type: SelectFieldTypes, initialValue?: any) => {
   switch (type) {
@@ -77,6 +101,10 @@ const getDefaultValueByFieldType = (
       );
     case "BooleanField":
       return initialValue ?? false;
+    case "FieldArray":
+      return initialValue ?? [];
+    case "DateField":
+      return initialValue ?? (field as DateFieldDefinition).defaultValue;
     default:
       return undefined;
   }

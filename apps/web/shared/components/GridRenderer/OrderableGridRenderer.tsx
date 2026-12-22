@@ -27,10 +27,10 @@ const OrderableGridRenderer = <T extends { id: string }, P = object>({
         onLayoutUpdate?.(gridLayout);
       }}
     >
-      {items.map((item, i) => (
+      {items.map((item) => (
         <Box
           key={item.id}
-          data-grid={layoutDefinition[i]}
+          data-grid={layoutDefinition.find((el) => el.i === item.id)}
           sx={{ "&:hover .drag-handle": { opacity: 1 } }}
         >
           <OrderableGridItem

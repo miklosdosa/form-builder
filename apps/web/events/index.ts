@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 
-type EventName = "onLeaveForm" | "onStepSubmit" | "other";
+type EventName = "onLeaveForm" | "other";
 
 interface EventDetailMap {
   onLeaveForm: ConfirmEventDetail;
-  onStepSubmit: ConfirmEventDetail;
   other: {
     other: string;
   };

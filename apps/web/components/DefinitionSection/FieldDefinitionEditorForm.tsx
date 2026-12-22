@@ -39,7 +39,6 @@ const FieldDefinitionEditorForm = <T extends FieldValues>({
 
   const handleValid = useCallback(
     (data: T) => {
-      console.log("handleValid", data);
       return onSaveData({ ...data });
     },
     [onSaveData],
@@ -47,13 +46,14 @@ const FieldDefinitionEditorForm = <T extends FieldValues>({
 
   const confirmLeave = useCallback(
     async (e: CustomEvent<ConfirmEventDetail>) => {
-      const { proceed } = e.detail;
+      const { proceed, cancel } = e.detail;
       if (!isDirty) {
         proceed?.();
         return;
       }
       await open({
         closeButton: "Cancel",
+        closeAction: cancel,
         title: "Unsaved data",
         content: "There are some unsaved data",
         actions: [

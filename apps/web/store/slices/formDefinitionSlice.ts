@@ -13,54 +13,32 @@ const initialDefinitions: FormStepDefinitions = {
 
 const calculateUpdateResult = (
   state: SliceIntersection,
-  payload: PayloadUpdate
+  { currentId, ...changes }: PayloadUpdate,
 ) => {
   const errors: DefinitionError[] = [];
   const fields = [...state.definitions[state.selectedStep]];
-  const oldPosition = state.definitions[state.selectedStep].findIndex(
-    (field) => field.id === payload.currentId
-  );
-  if (oldPosition === -1) {
+  const position = fields.findIndex((field) => field.id === currentId);
+
+  if (position === -1) {
     throw Error("Block not found");
   }
-  const originalBlock = state.definitions[state.selectedStep][oldPosition];
 
-  if (originalBlock.id !== payload.id) {
-    if (
-      state.definitions[state.selectedStep].findIndex(
-        (field) => field.id === payload.id
-      ) !== -1
-    ) {
-      errors.push({
-        fieldId: originalBlock.id,
-        propertyName: "id",
-        code: "ID_NOT_UNIQUE",
-      });
-    }
-  }
+  const isNameTaken = fields.some(
+    (field) => field.id !== currentId && field.name === changes.name,
+  );
 
-  if (originalBlock.name !== payload.name) {
-    if (
-      state.definitions[state.selectedStep].findIndex(
-        (field) => field.name === payload.name
-      ) !== -1
-    ) {
-      errors.push({
-        fieldId: originalBlock.id,
-        propertyName: "name",
-        code: "NAME_NOT_UNIQUE",
-      });
-    }
-  }
-
-  if (errors.findIndex((error) => error.fieldId === originalBlock.id) === -1) {
+  if (isNameTaken) {
+    errors.push({
+      fieldId: currentId,
+      propertyName: "name",
+      code: "NAME_NOT_UNIQUE",
+    });
+  } else {
+    // The id never changes: layouts, validation and display rules refer to it
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const updated: any = {
-      ...fields[oldPosition],
-      ...payload,
-    };
+    const updated: any = { ...fields[position], ...changes, id: currentId };
 
-    fields.splice(oldPosition, 1, { ...updated });
+    fields.splice(position, 1, updated);
   }
 
   return {
@@ -68,6 +46,11 @@ const calculateUpdateResult = (
     errors,
   };
 };
+
+const omitKey = <T>(record: Record<string, T>, key: string) =>
+  Object.fromEntries(
+    Object.entries(record).filter(([recordKey]) => recordKey !== key),
+  );
 
 const formDefinitionSlice: StateCreator<
   SliceIntersection,
@@ -81,6 +64,7 @@ const formDefinitionSlice: StateCreator<
   setFieldUnderEdit: (id) =>
     set(() => ({
       fieldUnderEdit: id,
+      errors: [],
     })),
   addField: (payload) =>
     set((state) => {
@@ -160,6 +144,16 @@ const formDefinitionSlice: StateCreator<
           ...state.definitions,
           [state.selectedStep]: fields,
         },
+        layouts: {
+          ...state.layouts,
+          [state.selectedStep]: state.layouts[state.selectedStep].filter(
+            (item) => item.i !== payload.id,
+          ),
+        },
+        validation: omitKey(state.validation, payload.id),
+        display: omitKey(state.display, payload.id),
+        fieldUnderEdit:
+          state.fieldUnderEdit === payload.id ? null : state.fieldUnderEdit,
       };
     }),
 });

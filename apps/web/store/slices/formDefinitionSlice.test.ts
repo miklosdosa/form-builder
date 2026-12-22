@@ -1,99 +1,68 @@
-import { formDefinitionSlice } from "./formDefinitionSlice";
-import { StoreApi } from "zustand";
+import { useBoundStore } from "../formEditorStore";
+
+const store = () => useBoundStore.getState();
+const stepFields = () => store().definitions[store().selectedStep];
+
+const addTextField = (id: string) =>
+  store().addField({ definitionType: "TextField", type: "text", id, name: id });
 
 describe("formDefinitionSlice", () => {
-  it("should add field", () => {
-    let state: any = {
-      fields: [],
-    };
+  beforeEach(() => {
+    useBoundStore.setState(useBoundStore.getInitialState(), true);
+  });
 
-    const mockSet = (fn: any) => {
-      state = { ...state, ...fn(state) };
-    };
+  it("should add field with a layout item", () => {
+    addTextField("a");
 
-    const mockGet = () => state;
+    expect(stepFields()).toStrictEqual([
+      { definitionType: "TextField", type: "text", id: "a", name: "a" },
+    ]);
+    expect(store().layouts.initial_step.map((item) => item.i)).toEqual(["a"]);
+  });
 
-    const mockStore = {
-      setState: mockSet,
-      getState: mockGet,
-    } as unknown as StoreApi<any>;
-
-    const slice = formDefinitionSlice(mockSet, mockGet, mockStore);
-
-    expect(slice.definitions).toStrictEqual([]);
-
-    slice.addField({
-      definitionType: "TextField",
-      type: "text",
-      id: "1",
-      name: "name",
+  it("should delete the field with its layout and rules", () => {
+    addTextField("a");
+    addTextField("b");
+    store().updateValidation({ a: [{ type: "required" }] });
+    store().updateDisplay({
+      a: [{ type: "disabled", conditions: true, value: true }],
     });
 
-    expect(state.fields).toStrictEqual([
-      { definitionType: "TextField", type: "text", id: "1", name: "name" },
+    store().deleteField({ id: "a" });
+
+    expect(stepFields().map((field) => field.id)).toEqual(["b"]);
+    expect(store().layouts.initial_step.map((item) => item.i)).toEqual(["b"]);
+    expect(store().validation).toEqual({});
+    expect(store().display).toEqual({});
+  });
+
+  it("should update the field but keep its id", () => {
+    addTextField("a");
+
+    store().updateField({ currentId: "a", id: "other", name: "updated" });
+
+    expect(stepFields()).toStrictEqual([
+      { definitionType: "TextField", type: "text", id: "a", name: "updated" },
     ]);
   });
 
-  it("should delete field", () => {
-    let state: any = {
-      fields: [
-        { definitionType: "TextField", type: "text", id: "1", name: "name" },
-      ],
-    };
+  it("should reject a name used by another field of the step", () => {
+    addTextField("a");
+    addTextField("b");
 
-    const mockSet = (fn: any) => {
-      state = { ...state, ...fn(state) };
-    };
+    const { errors } = store().updateField({ currentId: "a", name: "b" });
 
-    const mockGet = () => state;
-
-    const mockStore = {
-      setState: mockSet,
-      getState: mockGet,
-    } as unknown as StoreApi<any>;
-
-    const slice = formDefinitionSlice(mockSet, mockGet, mockStore);
-
-    expect(slice.definitions).toStrictEqual([]);
-
-    slice.deleteField({ id: "1" });
-
-    expect(state.fields).toStrictEqual([]);
+    expect(errors.map((error) => error.code)).toEqual(["NAME_NOT_UNIQUE"]);
+    expect(stepFields()[0].name).toBe("a");
   });
 
-  it("should update field", () => {
-    let state: any = {
-      fields: [
-        { definitionType: "TextField", type: "text", id: "1", name: "name" },
-      ],
-    };
+  it("should close the editor when the step changes", () => {
+    addTextField("a");
+    store().setFieldUnderEdit("a");
+    store().addStep({ name: "second" });
 
-    const mockSet = (fn: any) => {
-      console.log(fn.fields);
-      state = { ...state, fields: fn.fields };
-    };
+    store().setSelectedStep(store().steps[1].id);
 
-    const mockGet = () => state;
-
-    const mockStore = {
-      setState: mockSet,
-      getState: mockGet,
-    } as unknown as StoreApi<any>;
-
-    const slice = formDefinitionSlice(mockSet, mockGet, mockStore);
-
-    expect(slice.definitions).toStrictEqual([]);
-
-    slice.updateField({ currentId: "1", name: "updatedName" });
-
-    expect(state.fields).toStrictEqual([
-      {
-        currentId: "1",
-        definitionType: "TextField",
-        type: "text",
-        id: "1",
-        name: "updatedName",
-      },
-    ]);
+    expect(store().fieldUnderEdit).toBeNull();
   });
 });

@@ -9,8 +9,8 @@ const GridRenderer = <T extends { id: string }, P = object>({
 }: GridRendererProps<T, P>) => {
   return (
     <Grid container rowSpacing={2} columnSpacing={2}>
-      {layoutDefinition
-        .sort((a, b) => a.y - b.y || a.x - b.y)
+      {[...layoutDefinition]
+        .sort((a, b) => a.y - b.y || a.x - b.x)
         .map((el) => {
           const r = items.find((e) => e.id === el.i);
           if (!r) {

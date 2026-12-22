@@ -18,7 +18,7 @@ const DatePickerBlock = memo(({ name, definition }: DatePickerBlockProps) => {
 
   return (
     <Controller
-      name={definitionName}
+      name={name ?? definitionName}
       control={control}
       render={({ field }) => {
         const { onChange } = field;

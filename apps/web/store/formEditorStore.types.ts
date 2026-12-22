@@ -7,7 +7,7 @@ type PayloadAdd = Pick<
 type PayloadUpdate = { currentId: string } & Partial<FieldConfigFormValues>;
 type PayloadDelete = Pick<FieldDefinition, "id">;
 
-type ErrorCode = "ID_NOT_UNIQUE" | "NAME_NOT_UNIQUE";
+type ErrorCode = "NAME_NOT_UNIQUE";
 
 type DefinitionError = {
   fieldId: string;
@@ -15,6 +15,7 @@ type DefinitionError = {
   code: ErrorCode;
 };
 
+/** Validation and display rules are keyed by field id. */
 type Validation = Record<string, ValidationRule[]>;
 type Display = FormDisplayRules;
 

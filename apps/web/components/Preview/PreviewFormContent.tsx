@@ -1,20 +1,14 @@
 import { FieldBlocksRenderer } from "../../shared/components/FieldBlocksRenderer";
 import { useStoreFields } from "../../shared/hooks";
-import { useBoundStore } from "../../store/formEditorStore";
 
-const PreviewFormContent = () => {
-  const { fields, displayRules } = useStoreFields();
-  const layoutDefinition = useBoundStore(
-    (state) => state.layouts[state.selectedStep],
-  );
-  const onLayoutUpdate = useBoundStore((state) => state.updateLayout);
+const PreviewFormContent = ({ stepId }: { stepId: string }) => {
+  const { fields, displayRules, layoutDefinition } = useStoreFields(stepId);
 
   return (
     <FieldBlocksRenderer
       fields={fields}
       displayRules={displayRules}
       layoutDefinition={layoutDefinition}
-      onLayoutUpdate={onLayoutUpdate}
     />
   );
 };

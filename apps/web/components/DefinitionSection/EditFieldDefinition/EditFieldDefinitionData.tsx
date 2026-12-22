@@ -33,8 +33,6 @@ const EditFieldDefinitionData = <T extends FieldValues>({
       displayRules: initialDisplayRules,
     });
 
-  console.log(JSON.stringify(formDefinition));
-
   const handleSaveData = (data: T) => {
     const result = onSaveData(data);
     if (result.errors.length === 0) {
