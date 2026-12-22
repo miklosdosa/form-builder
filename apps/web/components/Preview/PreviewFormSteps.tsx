@@ -1,40 +1,22 @@
-import { useCallback, useState } from "react";
-import { useBoundStore } from "../../store/formEditorStore";
-import { ConfirmEventDetail, useSubscribe } from "../../events";
 import { Stepper } from "@repo/ui";
+import { FormStep } from "../../store/formEditorStore.types";
 
-const PreviewFormSteps = () => {
-  const steps = useBoundStore((state) => state.steps);
-  const activeStep = useBoundStore((state) => state.selectedStep);
-  const setSelectedStep = useBoundStore((state) => state.setSelectedStep);
-  const [completedSteps, setCompletedSteps] = useState<
-    { id: string; name: string }[]
-  >([]);
-
-  const handleNextStep = useCallback(
-    (e: CustomEvent<ConfirmEventDetail>) => {
-      const currentStepIndex = steps.findIndex(
-        (step) => step.id === activeStep,
-      );
-      const { proceed } = e.detail;
-      setCompletedSteps((prev) => [...prev, steps[currentStepIndex]]);
-      proceed?.();
-      if (currentStepIndex > -1 && currentStepIndex + 1 < steps.length) {
-        setSelectedStep(steps[currentStepIndex + 1].id);
-      }
-    },
-    [activeStep, setSelectedStep, steps],
-  );
-
-  useSubscribe("onStepSubmit", handleNextStep);
-
-  return (
-    <Stepper
-      steps={steps}
-      activeStepId={activeStep}
-      completedSteps={completedSteps}
-    />
-  );
+type PreviewFormStepsProps = {
+  steps: FormStep[];
+  activeStepId: string;
+  completedCount: number;
 };
+
+const PreviewFormSteps = ({
+  steps,
+  activeStepId,
+  completedCount,
+}: PreviewFormStepsProps) => (
+  <Stepper
+    steps={steps}
+    activeStepId={activeStepId}
+    completedSteps={steps.slice(0, completedCount)}
+  />
+);
 
 export { PreviewFormSteps };

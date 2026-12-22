@@ -1,7 +1,7 @@
 import lodash from 'lodash';
 
-function getObjectValue<TObject extends object, TKey extends keyof TObject>(object: TObject, path: TKey | [TKey]) {
-   return lodash.get(object, path);
+function getObjectValue(object: object, path: string): any {
+  return lodash.get(object, path);
 }
 
 export { getObjectValue };

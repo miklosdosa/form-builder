@@ -1,24 +1,33 @@
 import { useMemo } from "react";
+import { FieldDefinitions } from "@repo/schemas-types";
 import { useBoundStore } from "../../../store/formEditorStore";
 import { getDefaultValues, getSchema } from "./helpers";
 
-const useStoreFields = () => {
+const NO_FIELDS: FieldDefinitions = [];
+
+/** Fields of the given step, or of the step selected in the editor. */
+const useStoreFields = (stepId?: string) => {
   const selectedStep = useBoundStore((state) => state.selectedStep);
-  const fields = useBoundStore((state) => state.definitions);
+  const step = stepId ?? selectedStep;
+  const fields = useBoundStore((state) => state.definitions[step]) ?? NO_FIELDS;
   const validation = useBoundStore((state) => state.validation);
   const displayRules = useBoundStore((state) => state.display);
-  const layouts = useBoundStore((state) => state.layouts);
+  const layoutDefinition = useBoundStore((state) => state.layouts[step]);
 
-  const validationSchema = useMemo(() => getSchema(validation), [validation]);
+  const validationSchema = useMemo(
+    () => getSchema(fields, validation, displayRules),
+    [fields, validation, displayRules],
+  );
 
-  const stepFields = fields[selectedStep] ?? [];
+  // Has to be stable: the form is reset whenever the default values change
+  const defaultValues = useMemo(() => getDefaultValues(fields), [fields]);
 
   return {
-    fields: stepFields,
+    fields,
     validationSchema,
-    defaultValues: getDefaultValues(stepFields),
+    defaultValues,
     displayRules,
-    layoutDefinition: layouts[selectedStep],
+    layoutDefinition,
   };
 };
 

@@ -13,12 +13,12 @@ type EditDisplayRulesDataProps = {
 };
 
 const EditDisplayRulesData = ({ definition }: EditDisplayRulesDataProps) => {
-  const { definitionType, name } = definition;
+  const { definitionType, id } = definition;
   const display = useBoundStore((state) => state.display);
   const updateDisplay = useBoundStore((state) => state.updateDisplay);
 
   const initialValues = useMemo(() => {
-    const rules = display[name];
+    const rules = display[id];
     let values = {};
     rules?.forEach((rule) => {
       if (rule.type === "disabled") {
@@ -35,17 +35,17 @@ const EditDisplayRulesData = ({ definition }: EditDisplayRulesDataProps) => {
       }
     });
     return values;
-  }, [name, display]);
+  }, [id, display]);
 
   const handleSaveData = useCallback(
     (data: DisplayConfigFormValues) => {
       let rule: FormDisplayRules = {
-        [definition.name]: [],
+        [id]: [],
       };
       if (data.isDisabled) {
         rule = {
-          [definition.name]: [
-            ...rule[definition.name],
+          [id]: [
+            ...rule[id],
             {
               type: "disabled",
               conditions: true,
@@ -56,8 +56,8 @@ const EditDisplayRulesData = ({ definition }: EditDisplayRulesDataProps) => {
       }
       if (data.isReadOnly) {
         rule = {
-          [definition.name]: [
-            ...rule[definition.name],
+          [id]: [
+            ...rule[id],
             {
               type: "readOnly",
               conditions: true,
@@ -72,7 +72,7 @@ const EditDisplayRulesData = ({ definition }: EditDisplayRulesDataProps) => {
         errors: [],
       };
     },
-    [definition.name, updateDisplay],
+    [id, updateDisplay],
   );
 
   return (

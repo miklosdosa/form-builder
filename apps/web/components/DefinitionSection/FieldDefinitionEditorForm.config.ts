@@ -88,8 +88,8 @@ const selectFormDefinition: FieldDefinitions = [
     type: "array",
     fields: [
       {
-        id: "optionSetName",
-        name: "optionSetName",
+        id: "name",
+        name: "name",
         label: "Option set name",
         definitionType: "TextField",
         type: "text",
@@ -165,9 +165,9 @@ const selectFormDefinition: FieldDefinitions = [
         name: "multiSelect",
         values: [
           {
-            id: "select",
+            id: "multi-select",
             label: "Dropdown",
-            value: "select",
+            value: "multi-select",
           },
           {
             id: "checkbox",
@@ -188,7 +188,7 @@ const textFieldValidationFormDefinition: FieldDefinitions = [
   {
     id: "isRequired",
     name: "isRequired",
-    label: "Reguired",
+    label: "Required",
     definitionType: "BooleanField",
     type: "boolean",
     option: {
@@ -210,7 +210,7 @@ const selectFieldValidationFormDefinition: FieldDefinitions = [
   {
     id: "isRequired",
     name: "isRequired",
-    label: "Reguired",
+    label: "Required",
     definitionType: "BooleanField",
     type: "boolean",
     option: {
@@ -244,7 +244,7 @@ const textFieldDisplayRulesFormDefinition: FieldDefinitions = [
   {
     id: "readOnly",
     name: "isReadOnly",
-    label: "Disabled",
+    label: "Read only",
     definitionType: "BooleanField",
     type: "boolean",
     option: {
@@ -286,16 +286,25 @@ type ValidationRecord = Record<
   { type: string; errorMessage: string }[]
 >;
 
-const textFormDefinitionValidation: ValidationRecord = {
-  id: [RULE_OBJECTS.string, RULE_OBJECTS.required],
+const commonFormDefinitionValidation: ValidationRecord = {
   name: [RULE_OBJECTS.string, RULE_OBJECTS.required],
+};
+
+const textFormDefinitionValidation: ValidationRecord = {
+  ...commonFormDefinitionValidation,
   label: [RULE_OBJECTS.string],
   type: [RULE_OBJECTS.string],
   placeholder: [RULE_OBJECTS.string],
   defaultValue: [RULE_OBJECTS.string],
 };
 
+// Layouts, validation and display rules refer to the id, so it can't be edited
+const commonFormDefinitionDisplayRules: FormDisplayRules = {
+  id: [{ type: "readOnly", conditions: true, value: true }],
+};
+
 const selectFormDefinitionDisplayRules: FormDisplayRules = {
+  ...commonFormDefinitionDisplayRules,
   type: [
     {
       type: "optionSet",
@@ -334,18 +343,18 @@ const formDefinitionValidationRules: Record<
   ValidationRecord | undefined
 > = {
   TextField: textFormDefinitionValidation,
-  SelectField: undefined,
+  SelectField: commonFormDefinitionValidation,
   FieldArray: undefined,
   BooleanField: undefined,
-  DateField: undefined,
+  DateField: commonFormDefinitionValidation,
 };
 
 const formDefinitionDisplayRules: Record<FieldKind, FormDisplayRules> = {
-  TextField: {},
+  TextField: commonFormDefinitionDisplayRules,
   SelectField: selectFormDefinitionDisplayRules,
   FieldArray: {},
   BooleanField: {},
-  DateField: {},
+  DateField: commonFormDefinitionDisplayRules,
 };
 
 const fieldEditorFormsByKind: Record<FieldKind, FieldDefinitions> = {

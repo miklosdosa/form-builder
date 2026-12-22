@@ -69,7 +69,11 @@ const TabDisplay = memo(({ tabs, shouldTabChange }: TabDisplayProps) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (_: any, newValue: number) => {
       if (shouldTabChange) {
-        shouldTabChange().then(() => setValue(newValue));
+        shouldTabChange().then((canChange) => {
+          if (canChange) {
+            setValue(newValue);
+          }
+        });
       } else {
         setValue(newValue);
       }

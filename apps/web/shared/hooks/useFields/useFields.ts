@@ -21,7 +21,10 @@ const useFields = ({
     [definition, initialValues],
   );
 
-  const validationSchema = useMemo(() => getSchema(rules), [rules]);
+  const validationSchema = useMemo(
+    () => getSchema(definition, rules, displayRules),
+    [definition, rules, displayRules],
+  );
 
   const displayRulesMem = useMemo(() => displayRules, [displayRules]);
 

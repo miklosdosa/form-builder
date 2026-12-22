@@ -61,7 +61,7 @@ const evaluate = (
   const filteredRules = filterRulesByType(type, rules);
 
   if (filteredRules.length === 0) {
-    return false;
+    return undefined;
   }
 
   const returnValue = loopRules(filteredRules, watch);

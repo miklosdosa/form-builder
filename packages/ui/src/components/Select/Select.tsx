@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 
 import {
   FormControl,
+  FormHelperText,
   InputLabel,
   MenuItem,
   Select as MuiSelect,
@@ -10,13 +11,14 @@ import {
 
 type SelectProps = {
   label?: string;
+  helperText?: string;
   options: { id: string; value: string; label: string }[];
 };
 
 const Select = forwardRef<HTMLSelectElement, MuiSelectProps & SelectProps>(
-  ({ label = "", options = [], value = "", ...rest }, ref) => {
+  ({ label = "", options = [], value = "", helperText, ...rest }, ref) => {
     return (
-      <FormControl fullWidth>
+      <FormControl fullWidth error={rest.error} disabled={rest.disabled}>
         <InputLabel id={`${rest.name}-label`}>{label}</InputLabel>
         <MuiSelect
           labelId={`${rest.name}-label`}
@@ -26,12 +28,13 @@ const Select = forwardRef<HTMLSelectElement, MuiSelectProps & SelectProps>(
           value={value}
           {...rest}
         >
-          {options.map((option) => (
-            <MenuItem key={option.id} value={option.value}>
+          {options.map((option, index) => (
+            <MenuItem key={`${option.id}-${index}`} value={option.value}>
               {option.label}
             </MenuItem>
           ))}
         </MuiSelect>
+        {helperText && <FormHelperText>{helperText}</FormHelperText>}
       </FormControl>
     );
   }

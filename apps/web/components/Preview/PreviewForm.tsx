@@ -1,29 +1,20 @@
-import { FieldErrors, FieldValues, useFormContext } from "react-hook-form";
+import { FieldValues, useFormContext } from "react-hook-form";
 import { Stack } from "@mui/material";
-import { publish } from "../../events";
 import { Button } from "@repo/ui";
 import { PreviewFormContent } from "./PreviewFormContent";
 
-const PreviewForm = () => {
-  const methods = useFormContext();
-  const { handleSubmit } = methods;
+type PreviewFormProps = {
+  stepId: string;
+  onSubmit: (data: FieldValues) => void;
+};
 
-  const handleValid = (data: unknown) => {
-    publish("onStepSubmit", { proceed: () => alert(JSON.stringify(data)) });
-  };
-
-  const handleInvalid = (data: FieldErrors<FieldValues>) => {
-    const errors = Object.keys(data).map((key) => ({
-      field: key,
-      type: data[key]?.type,
-    }));
-    console.log(JSON.stringify(errors));
-  };
+const PreviewForm = ({ stepId, onSubmit }: PreviewFormProps) => {
+  const { handleSubmit } = useFormContext();
 
   return (
-    <form onSubmit={handleSubmit(handleValid, handleInvalid)}>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <Stack direction="column" spacing={2}>
-        <PreviewFormContent />
+        <PreviewFormContent stepId={stepId} />
         <div>
           <Button label="Submit" type="submit" />
         </div>
